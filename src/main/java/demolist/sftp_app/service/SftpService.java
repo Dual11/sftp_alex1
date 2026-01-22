@@ -10,6 +10,7 @@ import java.io.FileInputStream;
 
 
 
+
 @Service
 public class SftpService {
 
@@ -28,8 +29,10 @@ public class SftpService {
         try {
             // 1. Crear sesión SSH
             JSch jsch = new JSch();
+            jsch.addIdentity(config.getPrivate_key_path());
             session = jsch.getSession(config.getUser(), config.getHost(), config.getPort());
-            session.setPassword(config.getPassword());
+
+            //session.setPassword(config.getPassword());
             session.setConfig("StrictHostKeyChecking", "no");
 
             logger.info("Conectando a {}@{}:{}", config.getUser(), config.getHost(), config.getPort());
